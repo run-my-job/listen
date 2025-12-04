@@ -1,8 +1,6 @@
 name: Rust CI
 
-on:
-  push:
-  pull_request:
+on: push
 
 # Cancel in-progress workflows on branches, expect main.
 concurrency:
@@ -13,7 +11,7 @@ concurrency:
 # https://docs.github.com/en/actions/sharing-automations/creating-actions/creating-a-composite-action
 jobs:
   lint:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     strategy:
       matrix:
         directory: ["./listen-legacy", "./listen-kit"]
@@ -36,7 +34,7 @@ jobs:
         working-directory: ${{ matrix.directory }}
         run: cargo clippy
   build:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     strategy:
       matrix:
         directory: ["./listen-legacy", "./listen-kit"]
